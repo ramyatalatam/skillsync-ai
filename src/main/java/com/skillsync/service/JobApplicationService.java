@@ -13,4 +13,6 @@ public interface JobApplicationService {
 
     List<JobApplicationResponse> getApplicationsByJob(Long jobId);
 
+    // Used by Student Dashboard
+    List<JobApplicationResponse> getApplicationsByStudentId(Long studentId);
 }

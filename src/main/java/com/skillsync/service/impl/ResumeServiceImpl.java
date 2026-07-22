@@ -8,9 +8,6 @@ import com.skillsync.service.ResumeService;
 
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
-import java.util.List;
-
 @Service
 public class ResumeServiceImpl implements ResumeService {
 
@@ -25,41 +22,32 @@ public class ResumeServiceImpl implements ResumeService {
 
         Resume resume = new Resume();
 
-        resume.setUserId(request.getUserId());
-        resume.setResumeName(request.getResumeName());
-        resume.setResumeLink(request.getResumeLink());
+        resume.setStudentId(request.getStudentId());
+        resume.setResumeUrl(request.getResumeUrl());
 
         Resume savedResume = resumeRepository.save(resume);
 
         ResumeResponse response = new ResumeResponse();
 
         response.setId(savedResume.getId());
-        response.setUserId(savedResume.getUserId());
-        response.setResumeName(savedResume.getResumeName());
-        response.setResumeLink(savedResume.getResumeLink());
+        response.setStudentId(savedResume.getStudentId());
+        response.setResumeUrl(savedResume.getResumeUrl());
 
         return response;
     }
 
     @Override
-    public List<ResumeResponse> getResumesByUserId(Long userId) {
+    public ResumeResponse getResumeByStudentId(Long studentId) {
 
-        List<Resume> resumes = resumeRepository.findByUserId(userId);
+        Resume resume = resumeRepository.findByStudentId(studentId)
+                .orElseThrow(() -> new RuntimeException("Resume not found"));
 
-        List<ResumeResponse> responseList = new ArrayList<>();
+        ResumeResponse response = new ResumeResponse();
 
-        for (Resume resume : resumes) {
+        response.setId(resume.getId());
+        response.setStudentId(resume.getStudentId());
+        response.setResumeUrl(resume.getResumeUrl());
 
-            ResumeResponse response = new ResumeResponse();
-
-            response.setId(resume.getId());
-            response.setUserId(resume.getUserId());
-            response.setResumeName(resume.getResumeName());
-            response.setResumeLink(resume.getResumeLink());
-
-            responseList.add(response);
-        }
-
-        return responseList;
+        return response;
     }
 }

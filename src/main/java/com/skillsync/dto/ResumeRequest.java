@@ -2,33 +2,22 @@ package com.skillsync.dto;
 
 public class ResumeRequest {
 
-    private Long userId;
-    private String resumeName;
-    private String resumeLink;
+    private Long studentId;
+    private String resumeUrl;
 
-    public ResumeRequest() {
+    public Long getStudentId() {
+        return studentId;
     }
 
-    public Long getUserId() {
-        return userId;
+    public void setStudentId(Long studentId) {
+        this.studentId = studentId;
     }
 
-    public void setUserId(Long userId) {
-        this.userId = userId;
+    public String getResumeUrl() {
+        return resumeUrl;
     }
 
-    public String getResumeName() {
-        return resumeName;
-    }
-
-    public void setResumeName(String resumeName) {
-        this.resumeName = resumeName;
-    }
-    public String getResumeLink() {
-        return resumeLink;
-    }
-
-    public void setResumeLink(String resumeLink) {
-        this.resumeLink = resumeLink;
+    public void setResumeUrl(String resumeUrl) {
+        this.resumeUrl = resumeUrl;
     }
 }

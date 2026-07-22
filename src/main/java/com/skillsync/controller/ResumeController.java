@@ -1,4 +1,3 @@
-
 package com.skillsync.controller;
 
 import com.skillsync.dto.ResumeRequest;
@@ -7,10 +6,8 @@ import com.skillsync.service.ResumeService;
 
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-
 @RestController
-@RequestMapping("/api/resumes")
+@RequestMapping("/api/resume")
 public class ResumeController {
 
     private final ResumeService resumeService;
@@ -26,10 +23,10 @@ public class ResumeController {
         return resumeService.uploadResume(request);
     }
 
-    @GetMapping("/{userId}")
-    public List<ResumeResponse> getResumes(
-            @PathVariable Long userId) {
+    @GetMapping("/{studentId}")
+    public ResumeResponse getResume(
+            @PathVariable Long studentId) {
 
-        return resumeService.getResumesByUserId(userId);
+        return resumeService.getResumeByStudentId(studentId);
     }
 }

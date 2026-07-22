@@ -19,16 +19,12 @@ public class ProjectController {
     }
 
     @PostMapping
-    public ProjectResponse createProject(
-            @RequestBody ProjectRequest request) {
-
-        return projectService.createProject(request);
+    public ProjectResponse addProject(@RequestBody ProjectRequest request) {
+        return projectService.addProject(request);
     }
 
     @GetMapping("/{userId}")
-    public List<ProjectResponse> getProjects(
-            @PathVariable Long userId) {
-
-        return projectService.getProjectsByUser(userId);
+    public List<ProjectResponse> getProjects(@PathVariable Long userId) {
+        return projectService.getProjectsByUserId(userId);
     }
 }

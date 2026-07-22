@@ -3,12 +3,8 @@ package com.skillsync.dto;
 public class ResumeResponse {
 
     private Long id;
-    private Long userId;
-    private String resumeName;
-    private String resumeLink;
-
-    public ResumeResponse() {
-    }
+    private Long studentId;
+    private String resumeUrl;
 
     public Long getId() {
         return id;
@@ -18,27 +14,19 @@ public class ResumeResponse {
         this.id = id;
     }
 
-    public Long getUserId() {
-        return userId;
+    public Long getStudentId() {
+        return studentId;
     }
 
-    public void setUserId(Long userId) {
-        this.userId = userId;
+    public void setStudentId(Long studentId) {
+        this.studentId = studentId;
     }
 
-    public String getResumeName() {
-        return resumeName;
+    public String getResumeUrl() {
+        return resumeUrl;
     }
 
-    public void setResumeName(String resumeName) {
-        this.resumeName = resumeName;
-    }
-
-    public String getResumeLink() {
-        return resumeLink;
-    }
-
-    public void setResumeLink(String resumeLink) {
-        this.resumeLink = resumeLink;
+    public void setResumeUrl(String resumeUrl) {
+        this.resumeUrl = resumeUrl;
     }
 }

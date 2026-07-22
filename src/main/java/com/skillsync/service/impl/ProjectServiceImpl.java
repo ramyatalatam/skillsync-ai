@@ -1,4 +1,3 @@
-
 package com.skillsync.service.impl;
 
 import com.skillsync.dto.ProjectRequest;
@@ -15,54 +14,51 @@ import java.util.List;
 @Service
 public class ProjectServiceImpl implements ProjectService {
 
-    private final ProjectRepository repository;
+    private final ProjectRepository projectRepository;
 
-    public ProjectServiceImpl(ProjectRepository repository) {
-        this.repository = repository;
+    public ProjectServiceImpl(ProjectRepository projectRepository) {
+        this.projectRepository = projectRepository;
     }
 
     @Override
-    public ProjectResponse createProject(ProjectRequest request) {
+    public ProjectResponse addProject(ProjectRequest request) {
 
         Project project = new Project();
 
         project.setUserId(request.getUserId());
         project.setProjectTitle(request.getProjectTitle());
         project.setDescription(request.getDescription());
-        project.setTechnologies(request.getTechnologies());
         project.setGithubLink(request.getGithubLink());
 
-        Project saved = repository.save(project);
+        Project savedProject = projectRepository.save(project);
 
         ProjectResponse response = new ProjectResponse();
 
-        response.setId(saved.getId());
-        response.setUserId(saved.getUserId());
-        response.setProjectTitle(saved.getProjectTitle());
-        response.setDescription(saved.getDescription());
-        response.setTechnologies(saved.getTechnologies());
-        response.setGithubLink(saved.getGithubLink());
+        response.setId(savedProject.getId());
+        response.setUserId(savedProject.getUserId());
+        response.setProjectTitle(savedProject.getProjectTitle());
+        response.setDescription(savedProject.getDescription());
+        response.setGithubLink(savedProject.getGithubLink());
 
         return response;
     }
 
     @Override
-    public List<ProjectResponse> getProjectsByUser(Long userId) {
+    public List<ProjectResponse> getProjectsByUserId(Long userId) {
 
-        List<Project> projects = repository.findByUserId(userId);
+        List<Project> projects = projectRepository.findByUserId(userId);
 
         List<ProjectResponse> responses = new ArrayList<>();
 
-        for (Project p : projects) {
+        for (Project project : projects) {
 
             ProjectResponse response = new ProjectResponse();
 
-            response.setId(p.getId());
-            response.setUserId(p.getUserId());
-            response.setProjectTitle(p.getProjectTitle());
-            response.setDescription(p.getDescription());
-            response.setTechnologies(p.getTechnologies());
-            response.setGithubLink(p.getGithubLink());
+            response.setId(project.getId());
+            response.setUserId(project.getUserId());
+            response.setProjectTitle(project.getProjectTitle());
+            response.setDescription(project.getDescription());
+            response.setGithubLink(project.getGithubLink());
 
             responses.add(response);
         }

@@ -10,20 +10,17 @@ public class Resume {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private Long userId;
+    private Long studentId;
 
-    private String resumeName;
-
-    private String resumeLink;
+    private String resumeUrl;
 
     public Resume() {
     }
 
-    public Resume(Long id, Long userId, String resumeName, String resumeLink) {
+    public Resume(Long id, Long studentId, String resumeUrl) {
         this.id = id;
-        this.userId = userId;
-        this.resumeName = resumeName;
-        this.resumeLink = resumeLink;
+        this.studentId = studentId;
+        this.resumeUrl = resumeUrl;
     }
 
     public Long getId() {
@@ -34,27 +31,19 @@ public class Resume {
         this.id = id;
     }
 
-    public Long getUserId() {
-        return userId;
+    public Long getStudentId() {
+        return studentId;
     }
 
-    public void setUserId(Long userId) {
-        this.userId = userId;
+    public void setStudentId(Long studentId) {
+        this.studentId = studentId;
     }
 
-    public String getResumeName() {
-        return resumeName;
+    public String getResumeUrl() {
+        return resumeUrl;
     }
 
-    public void setResumeName(String resumeName) {
-        this.resumeName = resumeName;
-    }
-
-    public String getResumeLink() {
-        return resumeLink;
-    }
-
-    public void setResumeLink(String resumeLink) {
-        this.resumeLink = resumeLink;
+    public void setResumeUrl(String resumeUrl) {
+        this.resumeUrl = resumeUrl;
     }
 }

@@ -7,8 +7,8 @@ import java.util.List;
 
 public interface ProjectService {
 
-    ProjectResponse createProject(ProjectRequest request);
+    ProjectResponse addProject(ProjectRequest request);
 
-    List<ProjectResponse> getProjectsByUser(Long userId);
+    List<ProjectResponse> getProjectsByUserId(Long userId);
 
 }
