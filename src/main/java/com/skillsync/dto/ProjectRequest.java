@@ -1,12 +1,27 @@
 package com.skillsync.dto;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+
 public class ProjectRequest {
 
+    @NotNull(message = "User ID is required")
     private Long userId;
+
+    @NotBlank(message = "Project title is required")
     private String projectTitle;
+
+    @NotBlank(message = "Project description is required")
     private String description;
+
+    @NotBlank(message = "Technologies are required")
     private String technologies;
+
+    @NotBlank(message = "GitHub link is required")
     private String githubLink;
+
+    public ProjectRequest() {
+    }
 
     public Long getUserId() {
         return userId;

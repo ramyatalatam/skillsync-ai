@@ -4,6 +4,8 @@ import com.skillsync.dto.CompanyRequest;
 import com.skillsync.dto.CompanyResponse;
 import com.skillsync.service.CompanyService;
 
+import jakarta.validation.Valid;
+
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -16,9 +18,10 @@ public class CompanyController {
         this.companyService = companyService;
     }
 
+    // Register Company
     @PostMapping("/register")
     public CompanyResponse registerCompany(
-            @RequestBody CompanyRequest request) {
+            @Valid @RequestBody CompanyRequest request) {
 
         return companyService.registerCompany(request);
     }

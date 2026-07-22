@@ -5,6 +5,9 @@ import com.skillsync.dto.LoginResponse;
 import com.skillsync.dto.RegisterRequest;
 import com.skillsync.dto.UserResponse;
 import com.skillsync.service.UserService;
+
+import jakarta.validation.Valid;
+
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -17,20 +20,18 @@ public class AuthController {
         this.userService = userService;
     }
 
-    // ===========================
     // Register User
-    // ===========================
     @PostMapping("/register")
-    public UserResponse registerUser(@RequestBody RegisterRequest request) {
+    public UserResponse registerUser(
+            @Valid @RequestBody RegisterRequest request) {
 
         return userService.registerUser(request);
     }
 
-    // ===========================
     // Login User
-    // ===========================
     @PostMapping("/login")
-    public LoginResponse login(@RequestBody LoginRequest request) {
+    public LoginResponse login(
+            @Valid @RequestBody LoginRequest request) {
 
         return userService.login(request);
     }

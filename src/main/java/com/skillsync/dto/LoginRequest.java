@@ -6,23 +6,19 @@ import jakarta.validation.constraints.NotBlank;
 public class LoginRequest {
 
     @NotBlank(message = "Email is required")
-    @Email(message = "Enter a valid email")
+    @Email(message = "Please enter a valid email address")
     private String email;
 
     @NotBlank(message = "Password is required")
     private String password;
 
-    // Default Constructor
     public LoginRequest() {
     }
 
-    // Parameterized Constructor
     public LoginRequest(String email, String password) {
         this.email = email;
         this.password = password;
     }
-
-    // Getters and Setters
 
     public String getEmail() {
         return email;

@@ -4,6 +4,8 @@ import com.skillsync.dto.ProjectRequest;
 import com.skillsync.dto.ProjectResponse;
 import com.skillsync.service.ProjectService;
 
+import jakarta.validation.Valid;
+
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -18,13 +20,19 @@ public class ProjectController {
         this.projectService = projectService;
     }
 
+    // Add Project
     @PostMapping
-    public ProjectResponse addProject(@RequestBody ProjectRequest request) {
+    public ProjectResponse addProject(
+            @Valid @RequestBody ProjectRequest request) {
+
         return projectService.addProject(request);
     }
 
+    // Get Projects by User
     @GetMapping("/{userId}")
-    public List<ProjectResponse> getProjects(@PathVariable Long userId) {
+    public List<ProjectResponse> getProjects(
+            @PathVariable Long userId) {
+
         return projectService.getProjectsByUserId(userId);
     }
 }

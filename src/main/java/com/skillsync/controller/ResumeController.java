@@ -4,6 +4,8 @@ import com.skillsync.dto.ResumeRequest;
 import com.skillsync.dto.ResumeResponse;
 import com.skillsync.service.ResumeService;
 
+import jakarta.validation.Valid;
+
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -16,13 +18,15 @@ public class ResumeController {
         this.resumeService = resumeService;
     }
 
+    // Upload Resume
     @PostMapping
     public ResumeResponse uploadResume(
-            @RequestBody ResumeRequest request) {
+            @Valid @RequestBody ResumeRequest request) {
 
         return resumeService.uploadResume(request);
     }
 
+    // Get Resume
     @GetMapping("/{studentId}")
     public ResumeResponse getResume(
             @PathVariable Long studentId) {

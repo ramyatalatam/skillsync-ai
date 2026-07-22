@@ -3,6 +3,7 @@ package com.skillsync.service.impl;
 import com.skillsync.dto.StudentProfileRequest;
 import com.skillsync.dto.StudentProfileResponse;
 import com.skillsync.entity.StudentProfile;
+import com.skillsync.exception.ResourceNotFoundException;
 import com.skillsync.repository.StudentProfileRepository;
 import com.skillsync.service.StudentProfileService;
 
@@ -53,7 +54,7 @@ public class StudentProfileServiceImpl implements StudentProfileService {
 
         StudentProfile profile = studentProfileRepository
                 .findByUserId(userId)
-                .orElseThrow(() -> new RuntimeException("Profile not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Student Profile not found"));
 
         StudentProfileResponse response = new StudentProfileResponse();
 

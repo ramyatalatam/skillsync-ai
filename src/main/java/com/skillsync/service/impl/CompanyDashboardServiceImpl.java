@@ -7,12 +7,14 @@ import com.skillsync.dto.JobResponse;
 import com.skillsync.entity.Company;
 import com.skillsync.entity.Job;
 import com.skillsync.entity.JobApplication;
+import com.skillsync.exception.ResourceNotFoundException;
 import com.skillsync.repository.CompanyRepository;
 import com.skillsync.repository.JobApplicationRepository;
 import com.skillsync.repository.JobRepository;
 import com.skillsync.service.CompanyDashboardService;
 
 import org.springframework.stereotype.Service;
+import com.skillsync.exception.ResourceNotFoundException;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -38,7 +40,7 @@ public class CompanyDashboardServiceImpl implements CompanyDashboardService {
     public CompanyDashboardResponse getDashboard(Long companyId) {
 
         Company company = companyRepository.findById(companyId)
-                .orElseThrow(() -> new RuntimeException("Company not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Company not found"));
 
         CompanyResponse companyResponse = new CompanyResponse();
         companyResponse.setId(company.getId());

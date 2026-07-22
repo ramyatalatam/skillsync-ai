@@ -10,8 +10,6 @@ import org.springframework.security.config.annotation.authentication.configurati
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
 
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-import org.springframework.security.crypto.password.PasswordEncoder;
 
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
@@ -35,16 +33,45 @@ public class SecurityConfig {
 
                 .authorizeHttpRequests(auth -> auth
 
-        .requestMatchers("/api/auth/**").permitAll()
+                        // Authentication
+                        .requestMatchers("/api/auth/**").permitAll()
 
-        .requestMatchers("/api/company/**").permitAll()
+                        // Company
+                        .requestMatchers("/api/company/**").permitAll()
 
-        .requestMatchers("/swagger-ui/**").permitAll()
+                        // Student
+                        .requestMatchers("/api/student/**").permitAll()
 
-        .requestMatchers("/v3/api-docs/**").permitAll()
+                        // Jobs
+                        .requestMatchers("/api/jobs/**").permitAll()
 
-        .anyRequest().authenticated()
-)
+                        // Skills
+                        .requestMatchers("/api/skills/**").permitAll()
+
+                        // Projects
+                        .requestMatchers("/api/projects/**").permitAll()
+
+                        // Resume
+                        .requestMatchers("/api/resume/**").permitAll()
+
+                        // Job Applications
+                        .requestMatchers("/api/job-applications/**").permitAll()
+
+                        // Saved Jobs
+                        .requestMatchers("/api/saved-jobs/**").permitAll()
+
+                        // Dashboard
+                        .requestMatchers("/api/dashboard/**").permitAll()
+
+                        // Admin
+                        .requestMatchers("/api/admin/**").permitAll()
+
+                        // Swagger
+                        .requestMatchers("/swagger-ui/**").permitAll()
+                        .requestMatchers("/v3/api-docs/**").permitAll()
+
+                        // Any other request
+                        .anyRequest().authenticated())
 
                 .httpBasic(httpBasic -> httpBasic.disable());
 
@@ -55,8 +82,6 @@ public class SecurityConfig {
         return http.build();
     }
 
-    
-
     @Bean
     public AuthenticationManager authenticationManager(
             AuthenticationConfiguration configuration)
@@ -64,5 +89,4 @@ public class SecurityConfig {
 
         return configuration.getAuthenticationManager();
     }
-
 }

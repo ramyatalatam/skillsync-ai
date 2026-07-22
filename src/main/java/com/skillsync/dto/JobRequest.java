@@ -1,12 +1,26 @@
 package com.skillsync.dto;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+
 public class JobRequest {
 
+    @NotNull(message = "Company ID is required")
     private Long companyId;
+
+    @NotBlank(message = "Job title is required")
     private String jobTitle;
+
+    @NotBlank(message = "Job description is required")
     private String description;
+
+    @NotBlank(message = "Location is required")
     private String location;
+
+    @NotBlank(message = "Salary is required")
     private String salary;
+
+    @NotBlank(message = "Required skills are required")
     private String requiredSkills;
 
     public JobRequest() {

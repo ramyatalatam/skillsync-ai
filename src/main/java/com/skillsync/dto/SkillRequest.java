@@ -1,9 +1,17 @@
 package com.skillsync.dto;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+
 public class SkillRequest {
 
+    @NotNull(message = "User ID is required")
     private Long userId;
+
+    @NotBlank(message = "Skill name is required")
     private String skillName;
+
+    @NotBlank(message = "Skill level is required")
     private String skillLevel;
 
     public SkillRequest() {

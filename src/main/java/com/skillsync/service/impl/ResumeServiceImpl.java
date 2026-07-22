@@ -3,6 +3,7 @@ package com.skillsync.service.impl;
 import com.skillsync.dto.ResumeRequest;
 import com.skillsync.dto.ResumeResponse;
 import com.skillsync.entity.Resume;
+import com.skillsync.exception.ResourceNotFoundException;
 import com.skillsync.repository.ResumeRepository;
 import com.skillsync.service.ResumeService;
 
@@ -40,7 +41,7 @@ public class ResumeServiceImpl implements ResumeService {
     public ResumeResponse getResumeByStudentId(Long studentId) {
 
         Resume resume = resumeRepository.findByStudentId(studentId)
-                .orElseThrow(() -> new RuntimeException("Resume not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Resume not found"));
 
         ResumeResponse response = new ResumeResponse();
 
