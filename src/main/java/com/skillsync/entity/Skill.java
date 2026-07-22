@@ -10,27 +10,21 @@ public class Skill {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    private Long userId;
+
     private String skillName;
 
     private String skillLevel;
 
-    @ManyToOne
-    @JoinColumn(name = "student_id")
-    private Student student;
-
-    // Default Constructor
     public Skill() {
     }
 
-    // Parameterized Constructor
-    public Skill(Long id, String skillName, String skillLevel, Student student) {
+    public Skill(Long id, Long userId, String skillName, String skillLevel) {
         this.id = id;
+        this.userId = userId;
         this.skillName = skillName;
         this.skillLevel = skillLevel;
-        this.student = student;
     }
-
-    // Getters and Setters
 
     public Long getId() {
         return id;
@@ -38,6 +32,14 @@ public class Skill {
 
     public void setId(Long id) {
         this.id = id;
+    }
+
+    public Long getUserId() {
+        return userId;
+    }
+
+    public void setUserId(Long userId) {
+        this.userId = userId;
     }
 
     public String getSkillName() {
@@ -54,13 +56,5 @@ public class Skill {
 
     public void setSkillLevel(String skillLevel) {
         this.skillLevel = skillLevel;
-    }
-
-    public Student getStudent() {
-        return student;
-    }
-
-    public void setStudent(Student student) {
-        this.student = student;
     }
 }

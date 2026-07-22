@@ -1,5 +1,25 @@
 package com.skillsync.controller;
 
+import com.skillsync.dto.CompanyRequest;
+import com.skillsync.dto.CompanyResponse;
+import com.skillsync.service.CompanyService;
+
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/api/company")
 public class CompanyController {
 
+    private final CompanyService companyService;
+
+    public CompanyController(CompanyService companyService) {
+        this.companyService = companyService;
+    }
+
+    @PostMapping("/register")
+    public CompanyResponse registerCompany(
+            @RequestBody CompanyRequest request) {
+
+        return companyService.registerCompany(request);
+    }
 }

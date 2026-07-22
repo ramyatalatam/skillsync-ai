@@ -1,0 +1,111 @@
+package com.skillsync.dto;
+
+
+public class StudentProfileRequest {
+
+
+    private Long userId;
+
+    private String collegeName;
+
+    private String degree;
+
+    private String branch;
+
+    private String skills;
+
+    private String githubLink;
+
+    private String linkedinLink;
+
+    private String resumeLink;
+
+
+
+    public Long getUserId() {
+        return userId;
+    }
+
+
+    public void setUserId(Long userId) {
+        this.userId = userId;
+    }
+
+
+
+    public String getCollegeName() {
+        return collegeName;
+    }
+
+
+    public void setCollegeName(String collegeName) {
+        this.collegeName = collegeName;
+    }
+
+
+
+    public String getDegree() {
+        return degree;
+    }
+
+
+    public void setDegree(String degree) {
+        this.degree = degree;
+    }
+
+
+
+    public String getBranch() {
+        return branch;
+    }
+
+
+    public void setBranch(String branch) {
+        this.branch = branch;
+    }
+
+
+
+    public String getSkills() {
+        return skills;
+    }
+
+
+    public void setSkills(String skills) {
+        this.skills = skills;
+    }
+
+
+
+    public String getGithubLink() {
+        return githubLink;
+    }
+
+
+    public void setGithubLink(String githubLink) {
+        this.githubLink = githubLink;
+    }
+
+
+
+    public String getLinkedinLink() {
+        return linkedinLink;
+    }
+
+
+    public void setLinkedinLink(String linkedinLink) {
+        this.linkedinLink = linkedinLink;
+    }
+
+
+
+    public String getResumeLink() {
+        return resumeLink;
+    }
+
+
+    public void setResumeLink(String resumeLink) {
+        this.resumeLink = resumeLink;
+    }
+
+}

@@ -12,30 +12,14 @@ public class Company {
 
     private String companyName;
 
-    private String location;
+    @Column(unique = true)
+    private String email;
+
+    private String password;
 
     private String website;
 
-    private String description;
-
-    @OneToOne
-    @JoinColumn(name = "user_id")
-    private User user;
-
-    // Default Constructor
-    public Company() {
-    }
-
-    // Parameterized Constructor
-    public Company(Long id, String companyName, String location,
-                   String website, String description, User user) {
-        this.id = id;
-        this.companyName = companyName;
-        this.location = location;
-        this.website = website;
-        this.description = description;
-        this.user = user;
-    }
+    private String location;
 
     // Getters and Setters
 
@@ -55,12 +39,20 @@ public class Company {
         this.companyName = companyName;
     }
 
-    public String getLocation() {
-        return location;
+    public String getEmail() {
+        return email;
     }
 
-    public void setLocation(String location) {
-        this.location = location;
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
     }
 
     public String getWebsite() {
@@ -71,19 +63,11 @@ public class Company {
         this.website = website;
     }
 
-    public String getDescription() {
-        return description;
+    public String getLocation() {
+        return location;
     }
 
-    public void setDescription(String description) {
-        this.description = description;
-    }
-
-    public User getUser() {
-        return user;
-    }
-
-    public void setUser(User user) {
-        this.user = user;
+    public void setLocation(String location) {
+        this.location = location;
     }
 }
