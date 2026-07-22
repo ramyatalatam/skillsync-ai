@@ -10,6 +10,8 @@ public class Job {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    private Long companyId;
+
     private String jobTitle;
 
     private String description;
@@ -18,35 +20,23 @@ public class Job {
 
     private String salary;
 
-    private String experience;
+    private String requiredSkills;
 
-    private String skillsRequired;
-
-    @ManyToOne
-    @JoinColumn(name = "company_id")
-    private Company company;
-
-    // Default Constructor
     public Job() {
     }
 
-    // Parameterized Constructor
-    public Job(Long id, String jobTitle, String description,
-               String location, String salary,
-               String experience, String skillsRequired,
-               Company company) {
+    public Job(Long id, Long companyId, String jobTitle,
+               String description, String location,
+               String salary, String requiredSkills) {
 
         this.id = id;
+        this.companyId = companyId;
         this.jobTitle = jobTitle;
         this.description = description;
         this.location = location;
         this.salary = salary;
-        this.experience = experience;
-        this.skillsRequired = skillsRequired;
-        this.company = company;
+        this.requiredSkills = requiredSkills;
     }
-
-    // Getters and Setters
 
     public Long getId() {
         return id;
@@ -54,6 +44,14 @@ public class Job {
 
     public void setId(Long id) {
         this.id = id;
+    }
+
+    public Long getCompanyId() {
+        return companyId;
+    }
+
+    public void setCompanyId(Long companyId) {
+        this.companyId = companyId;
     }
 
     public String getJobTitle() {
@@ -88,27 +86,11 @@ public class Job {
         this.salary = salary;
     }
 
-    public String getExperience() {
-        return experience;
+    public String getRequiredSkills() {
+        return requiredSkills;
     }
 
-    public void setExperience(String experience) {
-        this.experience = experience;
-    }
-
-    public String getSkillsRequired() {
-        return skillsRequired;
-    }
-
-    public void setSkillsRequired(String skillsRequired) {
-        this.skillsRequired = skillsRequired;
-    }
-
-    public Company getCompany() {
-        return company;
-    }
-
-    public void setCompany(Company company) {
-        this.company = company;
+    public void setRequiredSkills(String requiredSkills) {
+        this.requiredSkills = requiredSkills;
     }
 }

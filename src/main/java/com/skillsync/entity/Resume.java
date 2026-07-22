@@ -1,7 +1,6 @@
 package com.skillsync.entity;
 
 import jakarta.persistence.*;
-import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "resumes")
@@ -17,21 +16,22 @@ public class Resume {
 
     private String resumeLink;
 
-    @Column(length = 1000)
-    private String summary;
-
-    private LocalDateTime createdAt;
-
     public Resume() {
     }
 
-    @PrePersist
-    public void prePersist() {
-        this.createdAt = LocalDateTime.now();
+    public Resume(Long id, Long userId, String resumeName, String resumeLink) {
+        this.id = id;
+        this.userId = userId;
+        this.resumeName = resumeName;
+        this.resumeLink = resumeLink;
     }
 
     public Long getId() {
         return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public Long getUserId() {
@@ -40,10 +40,6 @@ public class Resume {
 
     public void setUserId(Long userId) {
         this.userId = userId;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
     }
 
     public String getResumeName() {
@@ -60,17 +56,5 @@ public class Resume {
 
     public void setResumeLink(String resumeLink) {
         this.resumeLink = resumeLink;
-    }
-
-    public String getSummary() {
-        return summary;
-    }
-
-    public void setSummary(String summary) {
-        this.summary = summary;
-    }
-
-    public LocalDateTime getCreatedAt() {
-        return createdAt;
     }
 }

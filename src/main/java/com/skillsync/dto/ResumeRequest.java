@@ -5,7 +5,6 @@ public class ResumeRequest {
     private Long userId;
     private String resumeName;
     private String resumeLink;
-    private String summary;
 
     public ResumeRequest() {
     }
@@ -25,20 +24,11 @@ public class ResumeRequest {
     public void setResumeName(String resumeName) {
         this.resumeName = resumeName;
     }
-
     public String getResumeLink() {
         return resumeLink;
     }
 
     public void setResumeLink(String resumeLink) {
         this.resumeLink = resumeLink;
-    }
-
-    public String getSummary() {
-        return summary;
-    }
-
-    public void setSummary(String summary) {
-        this.summary = summary;
     }
 }
