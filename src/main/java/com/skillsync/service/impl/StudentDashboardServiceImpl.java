@@ -46,15 +46,15 @@ public class StudentDashboardServiceImpl
 
         dashboard.setProjects(
                 projectService.getProjectsByUserId(studentId));
+// dashboard.setResume(
+//         resumeService.getResumeByStudentId(studentId));
 
-        dashboard.setResume(
-                resumeService.getResumeByStudentId(studentId));
+// dashboard.setSavedJobs(
+//         savedJobService.getSavedJobs(studentId));
 
-        dashboard.setSavedJobs(
-                savedJobService.getSavedJobs(studentId));
+// dashboard.setAppliedJobs(
+//         jobApplicationService.getApplicationsByStudentId(studentId));
 
-        dashboard.setAppliedJobs(
-                jobApplicationService.getApplicationsByStudentId(studentId));
 
         return dashboard;
     }

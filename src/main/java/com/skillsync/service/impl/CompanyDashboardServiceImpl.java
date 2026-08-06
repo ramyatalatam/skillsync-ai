@@ -80,10 +80,10 @@ public class CompanyDashboardServiceImpl implements CompanyDashboardService {
                         new JobApplicationResponse();
 
                 response.setId(application.getId());
-                response.setStudentId(application.getStudentId());
+                response.setStudentId(application.getUserId());
                 response.setJobId(application.getJobId());
                 response.setApplicationStatus(
-                        application.getApplicationStatus());
+                        application.getStatus());
 
                 applicationResponses.add(response);
             }

@@ -1,13 +1,10 @@
 package com.skillsync.service.impl;
 
-import com.skillsync.dto.ResumeRequest;
-import com.skillsync.dto.ResumeResponse;
 import com.skillsync.entity.Resume;
-import com.skillsync.exception.ResourceNotFoundException;
 import com.skillsync.repository.ResumeRepository;
 import com.skillsync.service.ResumeService;
-
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
 @Service
 public class ResumeServiceImpl implements ResumeService {
@@ -19,36 +16,16 @@ public class ResumeServiceImpl implements ResumeService {
     }
 
     @Override
-    public ResumeResponse uploadResume(ResumeRequest request) {
+    public String uploadResume(Long userId, MultipartFile file) {
 
         Resume resume = new Resume();
 
-        resume.setStudentId(request.getStudentId());
-        resume.setResumeUrl(request.getResumeUrl());
+        resume.setUserId(userId);
+        resume.setFileName(file.getOriginalFilename());
+        resume.setFilePath("uploads/" + file.getOriginalFilename());
 
-        Resume savedResume = resumeRepository.save(resume);
+        resumeRepository.save(resume);
 
-        ResumeResponse response = new ResumeResponse();
-
-        response.setId(savedResume.getId());
-        response.setStudentId(savedResume.getStudentId());
-        response.setResumeUrl(savedResume.getResumeUrl());
-
-        return response;
-    }
-
-    @Override
-    public ResumeResponse getResumeByStudentId(Long studentId) {
-
-        Resume resume = resumeRepository.findByStudentId(studentId)
-                .orElseThrow(() -> new ResourceNotFoundException("Resume not found"));
-
-        ResumeResponse response = new ResumeResponse();
-
-        response.setId(resume.getId());
-        response.setStudentId(resume.getStudentId());
-        response.setResumeUrl(resume.getResumeUrl());
-
-        return response;
+        return "Resume Uploaded Successfully";
     }
 }

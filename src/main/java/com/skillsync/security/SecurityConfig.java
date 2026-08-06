@@ -1,18 +1,28 @@
 package com.skillsync.security;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
+import org.springframework.http.HttpMethod;
 
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
+import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
 
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 @Configuration
 public class SecurityConfig {
@@ -20,58 +30,68 @@ public class SecurityConfig {
     @Autowired
     private JwtAuthenticationFilter jwtAuthenticationFilter;
 
+    @Autowired
+    private UserDetailsService userDetailsService;
+
+    @Autowired
+    private PasswordEncoder passwordEncoder;
+
+    @Bean
+    public DaoAuthenticationProvider authenticationProvider() {
+
+        DaoAuthenticationProvider provider = new DaoAuthenticationProvider();
+
+        provider.setUserDetailsService(userDetailsService);
+        provider.setPasswordEncoder(passwordEncoder);
+
+        return provider;
+    }
+
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http)
             throws Exception {
 
         http
+
+                .cors(cors -> {})
+
                 .csrf(csrf -> csrf.disable())
 
                 .sessionManagement(session ->
-                        session.sessionCreationPolicy(
-                                SessionCreationPolicy.STATELESS))
+                        session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+
+                .authenticationProvider(authenticationProvider())
 
                 .authorizeHttpRequests(auth -> auth
 
-                        // Authentication
+                        // Public APIs
                         .requestMatchers("/api/auth/**").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/company/register").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/jobs/**").permitAll()
 
-                        // Company
-                        .requestMatchers("/api/company/**").permitAll()
-
-                        // Student
-                        .requestMatchers("/api/student/**").permitAll()
-
-                        // Jobs
-                        .requestMatchers("/api/jobs/**").permitAll()
-
-                        // Skills
-                        .requestMatchers("/api/skills/**").permitAll()
-
-                        // Projects
-                        .requestMatchers("/api/projects/**").permitAll()
-
-                        // Resume
-                        .requestMatchers("/api/resume/**").permitAll()
-
-                        // Job Applications
-                        .requestMatchers("/api/job-applications/**").permitAll()
-
-                        // Saved Jobs
-                        .requestMatchers("/api/saved-jobs/**").permitAll()
-
-                        // Dashboard
-                        .requestMatchers("/api/dashboard/**").permitAll()
-
-                        // Admin
-                        .requestMatchers("/api/admin/**").permitAll()
-
-                        // Swagger
                         .requestMatchers("/swagger-ui/**").permitAll()
                         .requestMatchers("/v3/api-docs/**").permitAll()
 
-                        // Any other request
-                        .anyRequest().authenticated())
+                        // Student
+                        .requestMatchers("/api/student/**").hasRole("STUDENT")
+                        .requestMatchers("/api/projects/**").hasRole("STUDENT")
+                        .requestMatchers("/api/skills/**").hasRole("STUDENT")
+                        .requestMatchers("/api/resume/**").hasRole("STUDENT")
+                        .requestMatchers("/api/job-applications/**").hasRole("STUDENT")
+                        .requestMatchers("/api/saved-jobs/**").hasRole("STUDENT")
+
+                        // Company
+                        .requestMatchers("/api/company/**").hasRole("COMPANY")
+                        .requestMatchers(HttpMethod.POST, "/api/jobs/**").hasRole("COMPANY")
+
+                        // Admin
+                        .requestMatchers("/api/admin/**").hasRole("ADMIN")
+
+                        // Dashboard
+                        .requestMatchers("/api/dashboard/**").authenticated()
+
+                        .anyRequest().authenticated()
+                )
 
                 .httpBasic(httpBasic -> httpBasic.disable());
 
@@ -88,5 +108,32 @@ public class SecurityConfig {
             throws Exception {
 
         return configuration.getAuthenticationManager();
+    }
+
+    @Bean
+    public CorsConfigurationSource corsConfigurationSource() {
+
+        CorsConfiguration configuration = new CorsConfiguration();
+
+        configuration.setAllowedOrigins(List.of("http://localhost:5173"));
+
+        configuration.setAllowedMethods(List.of(
+                "GET",
+                "POST",
+                "PUT",
+                "DELETE",
+                "OPTIONS"
+        ));
+
+        configuration.setAllowedHeaders(List.of("*"));
+
+        configuration.setAllowCredentials(true);
+
+        UrlBasedCorsConfigurationSource source =
+                new UrlBasedCorsConfigurationSource();
+
+        source.registerCorsConfiguration("/**", configuration);
+
+        return source;
     }
 }

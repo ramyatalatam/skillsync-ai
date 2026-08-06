@@ -1,14 +1,14 @@
 package com.skillsync.service;
 
-import com.skillsync.dto.SavedJobRequest;
-import com.skillsync.dto.SavedJobResponse;
+import com.skillsync.entity.SavedJob;
 
 import java.util.List;
 
 public interface SavedJobService {
 
-    SavedJobResponse saveJob(SavedJobRequest request);
+    SavedJob saveJob(SavedJob savedJob);
 
-    List<SavedJobResponse> getSavedJobs(Long studentId);
+    List<SavedJob> getSavedJobs(Long userId);
 
+    void deleteSavedJob(Long id);
 }

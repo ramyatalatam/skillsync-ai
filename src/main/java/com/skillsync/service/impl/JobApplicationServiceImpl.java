@@ -1,79 +1,39 @@
 package com.skillsync.service.impl;
 
-import com.skillsync.dto.JobApplicationRequest;
-import com.skillsync.dto.JobApplicationResponse;
 import com.skillsync.entity.JobApplication;
 import com.skillsync.repository.JobApplicationRepository;
 import com.skillsync.service.JobApplicationService;
+
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Service
 public class JobApplicationServiceImpl implements JobApplicationService {
 
-    private final JobApplicationRepository jobApplicationRepository;
+    private final JobApplicationRepository repository;
 
-    public JobApplicationServiceImpl(JobApplicationRepository jobApplicationRepository) {
-        this.jobApplicationRepository = jobApplicationRepository;
+    public JobApplicationServiceImpl(JobApplicationRepository repository) {
+        this.repository = repository;
     }
 
     @Override
-    public JobApplicationResponse applyJob(JobApplicationRequest request) {
+    public JobApplication apply(JobApplication application) {
 
-        JobApplication application = new JobApplication();
+        application.setStatus("Applied");
 
-        application.setStudentId(request.getStudentId());
-        application.setJobId(request.getJobId());
-        application.setApplicationStatus("Applied");
-
-        JobApplication saved = jobApplicationRepository.save(application);
-
-        JobApplicationResponse response = new JobApplicationResponse();
-
-        response.setId(saved.getId());
-        response.setStudentId(saved.getStudentId());
-        response.setJobId(saved.getJobId());
-        response.setApplicationStatus(saved.getApplicationStatus());
-
-        return response;
+        return repository.save(application);
     }
 
     @Override
-    public List<JobApplicationResponse> getApplicationsByStudent(Long studentId) {
-        return convertToResponse(
-                jobApplicationRepository.findByStudentId(studentId));
+    public List<JobApplication> getApplicationsByUser(Long userId) {
+
+        return repository.findByUserId(userId);
     }
 
     @Override
-    public List<JobApplicationResponse> getApplicationsByStudentId(Long studentId) {
-        return convertToResponse(
-                jobApplicationRepository.findByStudentId(studentId));
-    }
+    public List<JobApplication> getAllApplications() {
 
-    @Override
-    public List<JobApplicationResponse> getApplicationsByJob(Long jobId) {
-        return convertToResponse(
-                jobApplicationRepository.findByJobId(jobId));
-    }
-
-    private List<JobApplicationResponse> convertToResponse(List<JobApplication> applications) {
-
-        List<JobApplicationResponse> responses = new ArrayList<>();
-
-        for (JobApplication application : applications) {
-
-            JobApplicationResponse response = new JobApplicationResponse();
-
-            response.setId(application.getId());
-            response.setStudentId(application.getStudentId());
-            response.setJobId(application.getJobId());
-            response.setApplicationStatus(application.getApplicationStatus());
-
-            responses.add(response);
-        }
-
-        return responses;
+        return repository.findAll();
     }
 }

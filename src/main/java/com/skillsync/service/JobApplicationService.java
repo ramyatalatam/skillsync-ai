@@ -1,18 +1,13 @@
 package com.skillsync.service;
 
-import com.skillsync.dto.JobApplicationRequest;
-import com.skillsync.dto.JobApplicationResponse;
-
+import com.skillsync.entity.JobApplication;
 import java.util.List;
 
 public interface JobApplicationService {
 
-    JobApplicationResponse applyJob(JobApplicationRequest request);
+    JobApplication apply(JobApplication application);
 
-    List<JobApplicationResponse> getApplicationsByStudent(Long studentId);
+    List<JobApplication> getApplicationsByUser(Long userId);
 
-    List<JobApplicationResponse> getApplicationsByJob(Long jobId);
-
-    // Used by Student Dashboard
-    List<JobApplicationResponse> getApplicationsByStudentId(Long studentId);
+    List<JobApplication> getAllApplications();
 }

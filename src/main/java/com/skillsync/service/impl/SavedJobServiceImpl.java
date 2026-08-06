@@ -1,62 +1,36 @@
 package com.skillsync.service.impl;
 
-import com.skillsync.dto.SavedJobRequest;
-import com.skillsync.dto.SavedJobResponse;
 import com.skillsync.entity.SavedJob;
 import com.skillsync.repository.SavedJobRepository;
 import com.skillsync.service.SavedJobService;
-
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Service
 public class SavedJobServiceImpl implements SavedJobService {
 
-    private final SavedJobRepository savedJobRepository;
+    private final SavedJobRepository repository;
 
-    public SavedJobServiceImpl(SavedJobRepository savedJobRepository) {
-        this.savedJobRepository = savedJobRepository;
+    public SavedJobServiceImpl(SavedJobRepository repository) {
+        this.repository = repository;
     }
 
     @Override
-    public SavedJobResponse saveJob(SavedJobRequest request) {
+    public SavedJob saveJob(SavedJob savedJob) {
 
-        SavedJob savedJob = new SavedJob();
-
-        savedJob.setStudentId(request.getStudentId());
-        savedJob.setJobId(request.getJobId());
-
-        SavedJob saved = savedJobRepository.save(savedJob);
-
-        SavedJobResponse response = new SavedJobResponse();
-
-        response.setId(saved.getId());
-        response.setStudentId(saved.getStudentId());
-        response.setJobId(saved.getJobId());
-
-        return response;
+        return repository.save(savedJob);
     }
 
     @Override
-    public List<SavedJobResponse> getSavedJobs(Long studentId) {
+    public List<SavedJob> getSavedJobs(Long userId) {
 
-        List<SavedJob> jobs = savedJobRepository.findByStudentId(studentId);
+        return repository.findByUserId(userId);
+    }
 
-        List<SavedJobResponse> responses = new ArrayList<>();
+    @Override
+    public void deleteSavedJob(Long id) {
 
-        for (SavedJob job : jobs) {
-
-            SavedJobResponse response = new SavedJobResponse();
-
-            response.setId(job.getId());
-            response.setStudentId(job.getStudentId());
-            response.setJobId(job.getJobId());
-
-            responses.add(response);
-        }
-
-        return responses;
+        repository.deleteById(id);
     }
 }

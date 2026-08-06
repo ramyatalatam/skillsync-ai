@@ -1,12 +1,9 @@
 package com.skillsync.service;
 
-import com.skillsync.dto.ResumeRequest;
-import com.skillsync.dto.ResumeResponse;
+import org.springframework.web.multipart.MultipartFile;
 
 public interface ResumeService {
 
-    ResumeResponse uploadResume(ResumeRequest request);
-
-    ResumeResponse getResumeByStudentId(Long studentId);
+    String uploadResume(Long userId, MultipartFile file);
 
 }

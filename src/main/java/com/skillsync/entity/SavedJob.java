@@ -10,17 +10,11 @@ public class SavedJob {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private Long studentId;
+    private Long userId;
 
     private Long jobId;
 
     public SavedJob() {
-    }
-
-    public SavedJob(Long id, Long studentId, Long jobId) {
-        this.id = id;
-        this.studentId = studentId;
-        this.jobId = jobId;
     }
 
     public Long getId() {
@@ -31,12 +25,12 @@ public class SavedJob {
         this.id = id;
     }
 
-    public Long getStudentId() {
-        return studentId;
+    public Long getUserId() {
+        return userId;
     }
 
-    public void setStudentId(Long studentId) {
-        this.studentId = studentId;
+    public void setUserId(Long userId) {
+        this.userId = userId;
     }
 
     public Long getJobId() {

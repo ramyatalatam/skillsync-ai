@@ -1,48 +1,39 @@
 package com.skillsync.controller;
 
-import com.skillsync.dto.JobApplicationRequest;
-import com.skillsync.dto.JobApplicationResponse;
+import com.skillsync.entity.JobApplication;
 import com.skillsync.service.JobApplicationService;
-
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
 @RequestMapping("/api/job-applications")
+@CrossOrigin(origins = "http://localhost:5173")
 public class JobApplicationController {
 
-    private final JobApplicationService jobApplicationService;
+    private final JobApplicationService service;
 
-    public JobApplicationController(
-            JobApplicationService jobApplicationService) {
-
-        this.jobApplicationService = jobApplicationService;
+    public JobApplicationController(JobApplicationService service) {
+        this.service = service;
     }
 
-    // Student applies for a job
+    // Apply Job
     @PostMapping
-    public JobApplicationResponse applyJob(
-            @RequestBody JobApplicationRequest request) {
-
-        return jobApplicationService.applyJob(request);
+    public JobApplication apply(@RequestBody JobApplication application) {
+        return service.apply(application);
     }
 
-    // View applications by student
-    @GetMapping("/student/{studentId}")
-    public List<JobApplicationResponse> getApplicationsByStudent(
-            @PathVariable Long studentId) {
+    // My Applications
+    @GetMapping("/{userId}")
+    public List<JobApplication> getMyApplications(
+            @PathVariable Long userId) {
 
-        return jobApplicationService
-                .getApplicationsByStudent(studentId);
+        return service.getApplicationsByUser(userId);
     }
 
-    // View applications for a job
-    @GetMapping("/job/{jobId}")
-    public List<JobApplicationResponse> getApplicationsByJob(
-            @PathVariable Long jobId) {
-
-        return jobApplicationService
-                .getApplicationsByJob(jobId);
+    // Admin
+    @GetMapping
+    public List<JobApplication> getAll() {
+        return service.getAllApplications();
     }
 }

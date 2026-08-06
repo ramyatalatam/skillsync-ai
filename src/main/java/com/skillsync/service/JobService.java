@@ -1,16 +1,16 @@
 package com.skillsync.service;
 
-import com.skillsync.dto.JobRequest;
-import com.skillsync.dto.JobResponse;
+import com.skillsync.entity.Job;
 
 import java.util.List;
 
 public interface JobService {
 
-    JobResponse createJob(JobRequest request);
+    Job save(Job job);
 
-    List<JobResponse> getAllJobs();
+    List<Job> getAllJobs();
 
-    List<JobResponse> getJobsByCompany(Long companyId);
+    Job getJob(Long id);
 
+    void delete(Long id);
 }

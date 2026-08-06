@@ -1,36 +1,26 @@
 package com.skillsync.controller;
 
-import com.skillsync.dto.ResumeRequest;
-import com.skillsync.dto.ResumeResponse;
 import com.skillsync.service.ResumeService;
-
-import jakarta.validation.Valid;
-
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 @RestController
 @RequestMapping("/api/resume")
+@CrossOrigin(origins="http://localhost:5173")
 public class ResumeController {
 
     private final ResumeService resumeService;
 
-    public ResumeController(ResumeService resumeService) {
+    public ResumeController(ResumeService resumeService){
         this.resumeService = resumeService;
     }
 
-    // Upload Resume
-    @PostMapping
-    public ResumeResponse uploadResume(
-            @Valid @RequestBody ResumeRequest request) {
+    @PostMapping("/upload")
+    public String uploadResume(
+            @RequestParam Long userId,
+            @RequestParam MultipartFile file){
 
-        return resumeService.uploadResume(request);
+        return resumeService.uploadResume(userId,file);
     }
 
-    // Get Resume
-    @GetMapping("/{studentId}")
-    public ResumeResponse getResume(
-            @PathVariable Long studentId) {
-
-        return resumeService.getResumeByStudentId(studentId);
-    }
 }

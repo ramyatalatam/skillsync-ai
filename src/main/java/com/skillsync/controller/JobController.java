@@ -1,44 +1,39 @@
 package com.skillsync.controller;
 
-import com.skillsync.dto.JobRequest;
-import com.skillsync.dto.JobResponse;
+import com.skillsync.entity.Job;
 import com.skillsync.service.JobService;
-
-import jakarta.validation.Valid;
-
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
 @RequestMapping("/api/jobs")
+@CrossOrigin(origins = "http://localhost:5173")
 public class JobController {
 
-    private final JobService jobService;
+    private final JobService service;
 
-    public JobController(JobService jobService) {
-        this.jobService = jobService;
+    public JobController(JobService service) {
+        this.service = service;
     }
 
-    // Create Job
     @PostMapping
-    public JobResponse createJob(
-            @Valid @RequestBody JobRequest request) {
-
-        return jobService.createJob(request);
+    public Job save(@RequestBody Job job) {
+        return service.save(job);
     }
 
-    // Get All Jobs
     @GetMapping
-    public List<JobResponse> getAllJobs() {
-        return jobService.getAllJobs();
+    public List<Job> getJobs() {
+        return service.getAllJobs();
     }
 
-    // Get Jobs By Company
-    @GetMapping("/company/{companyId}")
-    public List<JobResponse> getJobsByCompany(
-            @PathVariable Long companyId) {
+    @GetMapping("/{id}")
+    public Job getJob(@PathVariable Long id) {
+        return service.getJob(id);
+    }
 
-        return jobService.getJobsByCompany(companyId);
+    @DeleteMapping("/{id}")
+    public void delete(@PathVariable Long id) {
+        service.delete(id);
     }
 }

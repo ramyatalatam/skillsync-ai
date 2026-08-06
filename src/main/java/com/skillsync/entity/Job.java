@@ -10,33 +10,29 @@ public class Job {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    // Company that posted the job
     private Long companyId;
 
-    private String jobTitle;
+    private String companyName;
 
-    private String description;
+    private String jobTitle;
 
     private String location;
 
     private String salary;
 
+    @Column(length = 1000)
+    private String description;
+
+    // Skills required
     private String requiredSkills;
 
     public Job() {
     }
 
-    public Job(Long id, Long companyId, String jobTitle,
-               String description, String location,
-               String salary, String requiredSkills) {
-
-        this.id = id;
-        this.companyId = companyId;
-        this.jobTitle = jobTitle;
-        this.description = description;
-        this.location = location;
-        this.salary = salary;
-        this.requiredSkills = requiredSkills;
-    }
+    // ==========================
+    // Getters and Setters
+    // ==========================
 
     public Long getId() {
         return id;
@@ -54,20 +50,20 @@ public class Job {
         this.companyId = companyId;
     }
 
+    public String getCompanyName() {
+        return companyName;
+    }
+
+    public void setCompanyName(String companyName) {
+        this.companyName = companyName;
+    }
+
     public String getJobTitle() {
         return jobTitle;
     }
 
     public void setJobTitle(String jobTitle) {
         this.jobTitle = jobTitle;
-    }
-
-    public String getDescription() {
-        return description;
-    }
-
-    public void setDescription(String description) {
-        this.description = description;
     }
 
     public String getLocation() {
@@ -84,6 +80,14 @@ public class Job {
 
     public void setSalary(String salary) {
         this.salary = salary;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
     }
 
     public String getRequiredSkills() {

@@ -10,23 +10,13 @@ public class JobApplication {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    private Long userId;
+
     private Long jobId;
 
-    private Long studentId;
-
-    private String applicationStatus;
+    private String status;
 
     public JobApplication() {
-    }
-
-    public JobApplication(Long id, Long jobId,
-                          Long studentId,
-                          String applicationStatus) {
-
-        this.id = id;
-        this.jobId = jobId;
-        this.studentId = studentId;
-        this.applicationStatus = applicationStatus;
     }
 
     public Long getId() {
@@ -37,6 +27,14 @@ public class JobApplication {
         this.id = id;
     }
 
+    public Long getUserId() {
+        return userId;
+    }
+
+    public void setUserId(Long userId) {
+        this.userId = userId;
+    }
+
     public Long getJobId() {
         return jobId;
     }
@@ -45,19 +43,11 @@ public class JobApplication {
         this.jobId = jobId;
     }
 
-    public Long getStudentId() {
-        return studentId;
+    public String getStatus() {
+        return status;
     }
 
-    public void setStudentId(Long studentId) {
-        this.studentId = studentId;
-    }
-
-    public String getApplicationStatus() {
-        return applicationStatus;
-    }
-
-    public void setApplicationStatus(String applicationStatus) {
-        this.applicationStatus = applicationStatus;
+    public void setStatus(String status) {
+        this.status = status;
     }
 }

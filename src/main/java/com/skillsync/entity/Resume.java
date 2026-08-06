@@ -3,47 +3,45 @@ package com.skillsync.entity;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "resumes")
 public class Resume {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private Long studentId;
+    private Long userId;
 
-    private String resumeUrl;
+    private String fileName;
 
-    public Resume() {
-    }
+    private String filePath;
 
-    public Resume(Long id, Long studentId, String resumeUrl) {
-        this.id = id;
-        this.studentId = studentId;
-        this.resumeUrl = resumeUrl;
-    }
+    // Getters and Setters
 
     public Long getId() {
         return id;
     }
 
-    public void setId(Long id) {
-        this.id = id;
+    public Long getUserId() {
+        return userId;
     }
 
-    public Long getStudentId() {
-        return studentId;
+    public void setUserId(Long userId) {
+        this.userId = userId;
     }
 
-    public void setStudentId(Long studentId) {
-        this.studentId = studentId;
+    public String getFileName() {
+        return fileName;
     }
 
-    public String getResumeUrl() {
-        return resumeUrl;
+    public void setFileName(String fileName) {
+        this.fileName = fileName;
     }
 
-    public void setResumeUrl(String resumeUrl) {
-        this.resumeUrl = resumeUrl;
+    public String getFilePath() {
+        return filePath;
+    }
+
+    public void setFilePath(String filePath) {
+        this.filePath = filePath;
     }
 }

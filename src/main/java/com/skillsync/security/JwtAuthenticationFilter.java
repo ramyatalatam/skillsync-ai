@@ -11,8 +11,8 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
-import org.springframework.web.filter.OncePerRequestFilter;
 import org.springframework.stereotype.Component;
+import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
 
@@ -32,33 +32,50 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             @NonNull FilterChain filterChain)
             throws ServletException, IOException {
 
-        // Get Authorization header
+        // Read Authorization Header
         final String authHeader = request.getHeader("Authorization");
 
-        // If no Bearer token is present, continue the request
+        // Debug
+        System.out.println("====================================");
+        System.out.println("Incoming Request : " + request.getRequestURI());
+        System.out.println("Authorization : " + authHeader);
+
+        // If token not present
         if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+            System.out.println("No Bearer Token Found");
+            System.out.println("====================================");
+
             filterChain.doFilter(request, response);
             return;
         }
 
-        // Extract JWT
+        // Extract Token
         String jwt = authHeader.substring(7);
 
         String email = null;
 
         try {
             email = jwtUtil.extractUsername(jwt);
+            System.out.println("Email Extracted : " + email);
+
         } catch (Exception e) {
+
+            System.out.println("JWT Parsing Failed");
+            e.printStackTrace();
+
             filterChain.doFilter(request, response);
             return;
         }
 
-        // Authenticate only if not already authenticated
+        // Authenticate User
         if (email != null &&
                 SecurityContextHolder.getContext().getAuthentication() == null) {
 
             UserDetails userDetails =
                     customUserDetailsService.loadUserByUsername(email);
+
+            System.out.println("Loaded User : " + userDetails.getUsername());
+            System.out.println("Authorities : " + userDetails.getAuthorities());
 
             if (jwtUtil.validateToken(jwt, userDetails.getUsername())) {
 
@@ -74,8 +91,15 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
                 SecurityContextHolder.getContext()
                         .setAuthentication(authentication);
+
+                System.out.println("JWT Authentication SUCCESS");
+            } else {
+
+                System.out.println("JWT Validation FAILED");
             }
         }
+
+        System.out.println("====================================");
 
         filterChain.doFilter(request, response);
     }

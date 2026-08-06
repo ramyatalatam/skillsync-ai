@@ -4,32 +4,30 @@ import com.skillsync.dto.StudentProfileRequest;
 import com.skillsync.dto.StudentProfileResponse;
 import com.skillsync.service.StudentProfileService;
 
-import jakarta.validation.Valid;
-
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api/student")
+@RequestMapping("/api/student/profile")
+@CrossOrigin(origins = "http://localhost:5173")
 public class StudentProfileController {
 
     private final StudentProfileService studentProfileService;
 
-    public StudentProfileController(
-            StudentProfileService studentProfileService) {
-
+    public StudentProfileController(StudentProfileService studentProfileService) {
         this.studentProfileService = studentProfileService;
     }
 
-    // Create Student Profile
-    @PostMapping("/profile")
-    public ResponseEntity<StudentProfileResponse> createProfile(
-            @Valid @RequestBody StudentProfileRequest request) {
+    @PostMapping
+    public StudentProfileResponse createProfile(
+            @RequestBody StudentProfileRequest request) {
 
-        StudentProfileResponse response =
-                studentProfileService.createProfile(request);
-
-        return ResponseEntity.ok(response);
+        return studentProfileService.createProfile(request);
     }
 
+    @GetMapping("/{userId}")
+    public StudentProfileResponse getProfile(
+            @PathVariable Long userId) {
+
+        return studentProfileService.getProfileByUserId(userId);
+    }
 }
