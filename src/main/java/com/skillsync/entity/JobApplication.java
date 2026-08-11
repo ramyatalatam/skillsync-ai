@@ -2,6 +2,8 @@ package com.skillsync.entity;
 
 import jakarta.persistence.*;
 
+import java.time.LocalDate;
+
 @Entity
 @Table(name = "job_applications")
 public class JobApplication {
@@ -10,11 +12,20 @@ public class JobApplication {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private Long userId;
+    @ManyToOne
+    @JoinColumn(name = "student_id")
+    private Student student;
 
-    private Long jobId;
+    @ManyToOne
+    @JoinColumn(name = "job_id")
+    private Job job;
+
+    private LocalDate appliedDate;
 
     private String status;
+
+    @Column(length = 1000)
+    private String feedback;
 
     public JobApplication() {
     }
@@ -27,20 +38,28 @@ public class JobApplication {
         this.id = id;
     }
 
-    public Long getUserId() {
-        return userId;
+    public Student getStudent() {
+        return student;
     }
 
-    public void setUserId(Long userId) {
-        this.userId = userId;
+    public void setStudent(Student student) {
+        this.student = student;
     }
 
-    public Long getJobId() {
-        return jobId;
+    public Job getJob() {
+        return job;
     }
 
-    public void setJobId(Long jobId) {
-        this.jobId = jobId;
+    public void setJob(Job job) {
+        this.job = job;
+    }
+
+    public LocalDate getAppliedDate() {
+        return appliedDate;
+    }
+
+    public void setAppliedDate(LocalDate appliedDate) {
+        this.appliedDate = appliedDate;
     }
 
     public String getStatus() {
@@ -49,5 +68,13 @@ public class JobApplication {
 
     public void setStatus(String status) {
         this.status = status;
+    }
+
+    public String getFeedback() {
+        return feedback;
+    }
+
+    public void setFeedback(String feedback) {
+        this.feedback = feedback;
     }
 }

@@ -14,7 +14,6 @@ import com.skillsync.repository.JobRepository;
 import com.skillsync.service.CompanyDashboardService;
 
 import org.springframework.stereotype.Service;
-import com.skillsync.exception.ResourceNotFoundException;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -26,6 +25,7 @@ public class CompanyDashboardServiceImpl implements CompanyDashboardService {
     private final JobRepository jobRepository;
     private final JobApplicationRepository jobApplicationRepository;
 
+
     public CompanyDashboardServiceImpl(
             CompanyRepository companyRepository,
             JobRepository jobRepository,
@@ -36,54 +36,95 @@ public class CompanyDashboardServiceImpl implements CompanyDashboardService {
         this.jobApplicationRepository = jobApplicationRepository;
     }
 
+
     @Override
     public CompanyDashboardResponse getDashboard(Long companyId) {
 
+
         Company company = companyRepository.findById(companyId)
-                .orElseThrow(() -> new ResourceNotFoundException("Company not found"));
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("Company not found"));
+
 
         CompanyResponse companyResponse = new CompanyResponse();
+
         companyResponse.setId(company.getId());
         companyResponse.setCompanyName(company.getCompanyName());
-        companyResponse.setEmail(company.getEmail());
+        companyResponse.setEmail(company.getUser().getEmail());
         companyResponse.setWebsite(company.getWebsite());
         companyResponse.setLocation(company.getLocation());
 
-        List<Job> jobs = jobRepository.findByCompanyId(companyId);
+
+        // Get jobs posted by company
+        Company companyEntity = companyRepository.findById(companyId)
+        .orElseThrow(() ->
+                new ResourceNotFoundException("Company not found"));
+
+        List<Job> jobs =
+        jobRepository.findByCompany(companyEntity);
+
 
         List<JobResponse> jobResponses = new ArrayList<>();
-        List<JobApplicationResponse> applicationResponses = new ArrayList<>();
+
+        List<JobApplicationResponse> applicationResponses =
+                new ArrayList<>();
+
 
         int totalApplications = 0;
 
+
         for (Job job : jobs) {
 
+
             JobResponse jobResponse = new JobResponse();
+
             jobResponse.setId(job.getId());
-            jobResponse.setCompanyId(job.getCompanyId());
-            jobResponse.setJobTitle(job.getJobTitle());
+            jobResponse.setJobTitle(job.getTitle());
             jobResponse.setDescription(job.getDescription());
             jobResponse.setLocation(job.getLocation());
             jobResponse.setSalary(job.getSalary());
             jobResponse.setRequiredSkills(job.getRequiredSkills());
 
+
             jobResponses.add(jobResponse);
 
+
+
             List<JobApplication> applications =
-                    jobApplicationRepository.findByJobId(job.getId());
+                    jobApplicationRepository.findByJob(job);
+
+
 
             totalApplications += applications.size();
 
+
+
             for (JobApplication application : applications) {
+
 
                 JobApplicationResponse response =
                         new JobApplicationResponse();
 
+
                 response.setId(application.getId());
-                response.setStudentId(application.getUserId());
-                response.setJobId(application.getJobId());
+
+
+                // Student id from new relation
+                response.setStudentId(
+                        application.getStudent().getId()
+                );
+
+
+                // Job id from new relation
+                response.setJobId(
+                        application.getJob().getId()
+                );
+
+
                 response.setApplicationStatus(
-                        application.getStatus());
+                        application.getStatus()
+                );
+
 
                 applicationResponses.add(response);
             }
@@ -92,10 +133,15 @@ public class CompanyDashboardServiceImpl implements CompanyDashboardService {
         CompanyDashboardResponse dashboard =
                 new CompanyDashboardResponse();
 
+
         dashboard.setCompany(companyResponse);
+
         dashboard.setJobs(jobResponses);
+
         dashboard.setApplications(applicationResponses);
+
         dashboard.setTotalJobs(jobResponses.size());
+
         dashboard.setTotalApplications(totalApplications);
 
         return dashboard;

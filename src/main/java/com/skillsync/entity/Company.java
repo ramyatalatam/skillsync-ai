@@ -12,62 +12,65 @@ public class Company {
 
     private String companyName;
 
-    @Column(unique = true)
-    private String email;
-
-    private String password;
-
     private String website;
 
     private String location;
 
-    // Getters and Setters
+    @OneToOne
+    @JoinColumn(name = "user_id")
+    private User user;
 
+    // Default Constructor
+    public Company() {
+    }
+
+    // Getter
     public Long getId() {
         return id;
     }
 
+    // Setter
     public void setId(Long id) {
         this.id = id;
     }
 
+    // Getter
     public String getCompanyName() {
         return companyName;
     }
 
+    // Setter
     public void setCompanyName(String companyName) {
         this.companyName = companyName;
     }
 
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public String getPassword() {
-        return password;
-    }
-
-    public void setPassword(String password) {
-        this.password = password;
-    }
-
+    // Getter
     public String getWebsite() {
         return website;
     }
 
+    // Setter
     public void setWebsite(String website) {
         this.website = website;
     }
 
+    // Getter
     public String getLocation() {
         return location;
     }
 
+    // Setter
     public void setLocation(String location) {
         this.location = location;
+    }
+
+    // Getter
+    public User getUser() {
+        return user;
+    }
+
+    // Setter
+    public void setUser(User user) {
+        this.user = user;
     }
 }

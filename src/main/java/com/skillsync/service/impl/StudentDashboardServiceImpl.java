@@ -1,9 +1,13 @@
 package com.skillsync.service.impl;
 
 import com.skillsync.dto.*;
+import com.skillsync.entity.Student;
+import com.skillsync.repository.StudentRepository;
 import com.skillsync.service.*;
 
 import org.springframework.stereotype.Service;
+
+import java.util.Optional;
 
 @Service
 public class StudentDashboardServiceImpl
@@ -15,6 +19,7 @@ public class StudentDashboardServiceImpl
     private final ResumeService resumeService;
     private final SavedJobService savedJobService;
     private final JobApplicationService jobApplicationService;
+    private final StudentRepository studentRepository;
 
     public StudentDashboardServiceImpl(
             StudentProfileService studentProfileService,
@@ -22,7 +27,8 @@ public class StudentDashboardServiceImpl
             ProjectService projectService,
             ResumeService resumeService,
             SavedJobService savedJobService,
-            JobApplicationService jobApplicationService) {
+            JobApplicationService jobApplicationService,
+            StudentRepository studentRepository) {
 
         this.studentProfileService = studentProfileService;
         this.skillService = skillService;
@@ -30,32 +36,31 @@ public class StudentDashboardServiceImpl
         this.resumeService = resumeService;
         this.savedJobService = savedJobService;
         this.jobApplicationService = jobApplicationService;
+        this.studentRepository = studentRepository;
     }
 
     @Override
     public StudentDashboardResponse getDashboard(Long studentId) {
 
+        // Resolve userId: check if parameter is a Student entity primary key or already a User ID
+        Long targetUserId = studentId;
+        Optional<Student> studentOpt = studentRepository.findById(studentId);
+        if (studentOpt.isPresent() && studentOpt.get().getUser() != null) {
+            targetUserId = studentOpt.get().getUser().getId();
+        }
+
         StudentDashboardResponse dashboard =
                 new StudentDashboardResponse();
 
         dashboard.setProfile(
-                studentProfileService.getProfileByUserId(studentId));
+                studentProfileService.getProfileByUserId(targetUserId));
 
         dashboard.setSkills(
-                skillService.getSkillsByUserId(studentId));
+                skillService.getSkillsByUserId(targetUserId));
 
         dashboard.setProjects(
-                projectService.getProjectsByUserId(studentId));
-// dashboard.setResume(
-//         resumeService.getResumeByStudentId(studentId));
-
-// dashboard.setSavedJobs(
-//         savedJobService.getSavedJobs(studentId));
-
-// dashboard.setAppliedJobs(
-//         jobApplicationService.getApplicationsByStudentId(studentId));
-
+                projectService.getProjectsByUserId(targetUserId));
 
         return dashboard;
     }
-}
+}

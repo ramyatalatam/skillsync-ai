@@ -4,6 +4,8 @@ import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
 import io.jsonwebtoken.security.Keys;
+import jakarta.annotation.PostConstruct;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.security.Key;
@@ -13,14 +15,18 @@ import java.util.function.Function;
 @Component
 public class JwtUtil {
 
-    // Secret key (minimum 32 characters)
-    private static final String SECRET_KEY =
-            "SkillSyncAISecretKeyForJWTAuthentication2026";
+    @Value("${app.jwt.secret}")
+    private String secretKey;
 
-    private static final long EXPIRATION_TIME =
-            1000 * 60 * 60 * 24; // 24 hours
+    @Value("${app.jwt.expiration-ms}")
+    private long expirationTime;
 
-    private final Key key = Keys.hmacShaKeyFor(SECRET_KEY.getBytes());
+    private Key key;
+
+    @PostConstruct
+    public void init() {
+        this.key = Keys.hmacShaKeyFor(secretKey.getBytes());
+    }
 
     // Generate Token
     public String generateToken(String username) {
@@ -29,7 +35,7 @@ public class JwtUtil {
                 .setSubject(username)
                 .setIssuedAt(new Date())
                 .setExpiration(
-                        new Date(System.currentTimeMillis() + EXPIRATION_TIME)
+                        new Date(System.currentTimeMillis() + expirationTime)
                 )
                 .signWith(key, SignatureAlgorithm.HS256)
                 .compact();
@@ -70,7 +76,7 @@ public class JwtUtil {
 
     // Check Expired
     private boolean isTokenExpired(String token) {
-a
+
         return extractExpiration(token)
                 .before(new Date());
     }

@@ -35,16 +35,8 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         // Read Authorization Header
         final String authHeader = request.getHeader("Authorization");
 
-        // Debug
-        System.out.println("====================================");
-        System.out.println("Incoming Request : " + request.getRequestURI());
-        System.out.println("Authorization : " + authHeader);
-
         // If token not present
         if (authHeader == null || !authHeader.startsWith("Bearer ")) {
-            System.out.println("No Bearer Token Found");
-            System.out.println("====================================");
-
             filterChain.doFilter(request, response);
             return;
         }
@@ -56,13 +48,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
         try {
             email = jwtUtil.extractUsername(jwt);
-            System.out.println("Email Extracted : " + email);
-
         } catch (Exception e) {
-
-            System.out.println("JWT Parsing Failed");
-            e.printStackTrace();
-
             filterChain.doFilter(request, response);
             return;
         }
@@ -73,9 +59,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
             UserDetails userDetails =
                     customUserDetailsService.loadUserByUsername(email);
-
-            System.out.println("Loaded User : " + userDetails.getUsername());
-            System.out.println("Authorities : " + userDetails.getAuthorities());
 
             if (jwtUtil.validateToken(jwt, userDetails.getUsername())) {
 
@@ -91,15 +74,8 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
                 SecurityContextHolder.getContext()
                         .setAuthentication(authentication);
-
-                System.out.println("JWT Authentication SUCCESS");
-            } else {
-
-                System.out.println("JWT Validation FAILED");
             }
         }
-
-        System.out.println("====================================");
 
         filterChain.doFilter(request, response);
     }

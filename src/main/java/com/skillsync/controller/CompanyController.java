@@ -3,13 +3,12 @@ package com.skillsync.controller;
 import com.skillsync.dto.CompanyRequest;
 import com.skillsync.dto.CompanyResponse;
 import com.skillsync.service.CompanyService;
-
 import jakarta.validation.Valid;
-
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/company")
+@CrossOrigin(origins = "http://localhost:5173")
 public class CompanyController {
 
     private final CompanyService companyService;
@@ -25,4 +24,5 @@ public class CompanyController {
 
         return companyService.registerCompany(request);
     }
+
 }

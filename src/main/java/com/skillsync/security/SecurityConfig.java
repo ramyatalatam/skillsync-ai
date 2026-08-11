@@ -24,7 +24,10 @@ import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
+
 @Configuration
+@EnableMethodSecurity
 public class SecurityConfig {
 
     @Autowired
@@ -68,11 +71,13 @@ public class SecurityConfig {
                         .requestMatchers("/api/auth/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/company/register").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/jobs/**").permitAll()
-
+                        .requestMatchers("/error").permitAll()
+                        
                         .requestMatchers("/swagger-ui/**").permitAll()
                         .requestMatchers("/v3/api-docs/**").permitAll()
 
                         // Student
+                        .requestMatchers("/api/student/dashboard/**").hasRole("STUDENT")
                         .requestMatchers("/api/student/**").hasRole("STUDENT")
                         .requestMatchers("/api/projects/**").hasRole("STUDENT")
                         .requestMatchers("/api/skills/**").hasRole("STUDENT")
@@ -81,13 +86,15 @@ public class SecurityConfig {
                         .requestMatchers("/api/saved-jobs/**").hasRole("STUDENT")
 
                         // Company
+                        .requestMatchers("/api/company/dashboard/**").hasRole("COMPANY")
                         .requestMatchers("/api/company/**").hasRole("COMPANY")
                         .requestMatchers(HttpMethod.POST, "/api/jobs/**").hasRole("COMPANY")
 
                         // Admin
+                        .requestMatchers("/api/admin/dashboard/**").hasRole("ADMIN")
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
 
-                        // Dashboard
+                        // Dashboard fallback
                         .requestMatchers("/api/dashboard/**").authenticated()
 
                         .anyRequest().authenticated()

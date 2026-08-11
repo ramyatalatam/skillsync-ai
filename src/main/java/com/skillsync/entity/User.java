@@ -21,11 +21,11 @@ public class User {
     @JoinColumn(name = "role_id")
     private Role role;
 
-    // Default Constructor
+    // Default constructor
     public User() {
     }
 
-    // Parameterized Constructor
+    // Parameterized constructor
     public User(Long id, String fullName, String email, String password, Role role) {
         this.id = id;
         this.fullName = fullName;
@@ -34,44 +34,52 @@ public class User {
         this.role = role;
     }
 
-    // Getters and Setters
-
+    // Getter
     public Long getId() {
         return id;
     }
 
+    // Setter
     public void setId(Long id) {
         this.id = id;
     }
 
+    // Getter
     public String getFullName() {
         return fullName;
     }
 
+    // Setter
     public void setFullName(String fullName) {
         this.fullName = fullName;
     }
 
+    // Getter
     public String getEmail() {
         return email;
     }
 
+    // Setter
     public void setEmail(String email) {
         this.email = email;
     }
 
+    // Getter
     public String getPassword() {
         return password;
     }
 
+    // Setter
     public void setPassword(String password) {
         this.password = password;
     }
 
+    // Getter
     public Role getRole() {
         return role;
     }
 
+    // Setter
     public void setRole(Role role) {
         this.role = role;
     }

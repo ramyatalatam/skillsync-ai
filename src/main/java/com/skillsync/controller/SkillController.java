@@ -2,6 +2,7 @@ package com.skillsync.controller;
 
 import com.skillsync.dto.SkillRequest;
 import com.skillsync.dto.SkillResponse;
+import com.skillsync.security.SecurityUtils;
 import com.skillsync.service.SkillService;
 
 import jakarta.validation.Valid;
@@ -15,9 +16,11 @@ import java.util.List;
 public class SkillController {
 
     private final SkillService skillService;
+    private final SecurityUtils securityUtils;
 
-    public SkillController(SkillService skillService) {
+    public SkillController(SkillService skillService, SecurityUtils securityUtils) {
         this.skillService = skillService;
+        this.securityUtils = securityUtils;
     }
 
     // Add a new skill
@@ -25,6 +28,7 @@ public class SkillController {
     public SkillResponse addSkill(
             @Valid @RequestBody SkillRequest request) {
 
+        securityUtils.verifyOwnershipOrAdmin(request.getUserId());
         return skillService.addSkill(request);
     }
 
@@ -33,6 +37,7 @@ public class SkillController {
     public List<SkillResponse> getSkills(
             @PathVariable Long userId) {
 
+        securityUtils.verifyOwnershipOrAdmin(userId);
         return skillService.getSkillsByUserId(userId);
     }
 }

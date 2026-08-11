@@ -52,6 +52,23 @@ public class GlobalExceptionHandler {
     }
 
     // ============================================
+    // Access Denied Exception (IDOR / BOLA)
+    // ============================================
+    @ExceptionHandler({AccessDeniedException.class, org.springframework.security.access.AccessDeniedException.class})
+    public ResponseEntity<ErrorResponse> handleAccessDenied(
+            Exception ex) {
+
+        ErrorResponse error = new ErrorResponse(
+                LocalDateTime.now(),
+                HttpStatus.FORBIDDEN.value(),
+                ex.getMessage());
+
+        return new ResponseEntity<>(
+                error,
+                HttpStatus.FORBIDDEN);
+    }
+
+    // ============================================
     // All Other Exceptions
     // ============================================
     @ExceptionHandler(Exception.class)

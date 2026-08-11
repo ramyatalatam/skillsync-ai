@@ -100,14 +100,30 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public List<User> getAllUsers() {
-        return userRepository.findAll();
-    }
+public List<UserResponse> getAllUsers() {
 
-    @Override
-    public Optional<User> getUserById(Long id) {
-        return userRepository.findById(id);
-    }
+    return userRepository.findAll()
+            .stream()
+            .map(user -> new UserResponse(
+                    user.getId(),
+                    user.getFullName(),
+                    user.getEmail(),
+                    user.getRole().getName()
+            ))
+            .toList();
+}
+
+@Override
+public Optional<UserResponse> getUserById(Long id) {
+
+    return userRepository.findById(id)
+            .map(user -> new UserResponse(
+                    user.getId(),
+                    user.getFullName(),
+                    user.getEmail(),
+                    user.getRole().getName()
+            ));
+}
 
     @Override
     public User updateUser(Long id, User user) {
@@ -115,10 +131,18 @@ public class UserServiceImpl implements UserService {
         User existingUser = userRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("User not found"));
 
-        existingUser.setFullName(user.getFullName());
-        existingUser.setEmail(user.getEmail());
-        existingUser.setPassword(passwordEncoder.encode(user.getPassword()));
-        existingUser.setRole(user.getRole());
+        if (user.getFullName() != null && !user.getFullName().isBlank()) {
+            existingUser.setFullName(user.getFullName());
+        }
+        if (user.getEmail() != null && !user.getEmail().isBlank()) {
+            existingUser.setEmail(user.getEmail());
+        }
+        if (user.getPassword() != null && !user.getPassword().isBlank()) {
+            existingUser.setPassword(passwordEncoder.encode(user.getPassword()));
+        }
+        if (user.getRole() != null) {
+            existingUser.setRole(user.getRole());
+        }
 
         return userRepository.save(existingUser);
     }

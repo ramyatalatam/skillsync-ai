@@ -15,12 +15,11 @@ public interface UserService {
 
     LoginResponse login(LoginRequest request);
 
-    List<User> getAllUsers();
+    List<UserResponse> getAllUsers();
 
-    Optional<User> getUserById(Long id);
+    Optional<UserResponse> getUserById(Long id);
 
     User updateUser(Long id, User user);
 
     void deleteUser(Long id);
-
 }

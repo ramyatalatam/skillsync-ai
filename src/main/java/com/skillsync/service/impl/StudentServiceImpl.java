@@ -19,6 +19,13 @@ public class StudentServiceImpl implements StudentService {
 
     @Override
     public Student saveStudent(Student student) {
+
+        if (student.getPhone() != null &&
+                studentRepository.existsByPhone(student.getPhone())) {
+
+            throw new RuntimeException("Phone number already exists");
+        }
+
         return studentRepository.save(student);
     }
 
@@ -36,7 +43,8 @@ public class StudentServiceImpl implements StudentService {
     public Student updateStudent(Long id, Student student) {
 
         Student existingStudent = studentRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Student not found"));
+                .orElseThrow(() ->
+                        new RuntimeException("Student not found with id : " + id));
 
         existingStudent.setBranch(student.getBranch());
         existingStudent.setCollege(student.getCollege());
@@ -49,6 +57,11 @@ public class StudentServiceImpl implements StudentService {
 
     @Override
     public void deleteStudent(Long id) {
-        studentRepository.deleteById(id);
+
+        Student student = studentRepository.findById(id)
+                .orElseThrow(() ->
+                        new RuntimeException("Student not found with id : " + id));
+
+        studentRepository.delete(student);
     }
 }
