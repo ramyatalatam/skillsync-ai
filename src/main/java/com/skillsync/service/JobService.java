@@ -1,5 +1,6 @@
 package com.skillsync.service;
 
+import com.skillsync.dto.JobRecommendationResponse;
 import com.skillsync.entity.Job;
 
 import java.util.List;
@@ -33,4 +34,10 @@ public interface JobService {
 
     // Search jobs by required skills
     List<Job> searchBySkill(String skill);
+
+    // Combined search with optional filters (active jobs only)
+    List<Job> searchJobs(String title, String location, String skill);
+
+    // Recommend jobs based on student skill match
+    List<JobRecommendationResponse> getRecommendedJobs(Long userId);
 }

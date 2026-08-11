@@ -1,5 +1,6 @@
 package com.skillsync.service.impl;
 
+import com.skillsync.dto.JobRecommendationResponse;
 import com.skillsync.entity.Job;
 import com.skillsync.repository.JobRepository;
 import com.skillsync.service.JobService;
@@ -12,9 +13,12 @@ import java.util.List;
 public class JobServiceImpl implements JobService {
 
     private final JobRepository repository;
+    private final JobRecommendationServiceImpl recommendationService;
 
-    public JobServiceImpl(JobRepository repository) {
+    public JobServiceImpl(JobRepository repository,
+                          JobRecommendationServiceImpl recommendationService) {
         this.repository = repository;
+        this.recommendationService = recommendationService;
     }
 
     @Override
@@ -72,5 +76,15 @@ public class JobServiceImpl implements JobService {
 
     public List<Job> searchBySkill(String skill) {
         return repository.findByRequiredSkillsContainingIgnoreCase(skill);
+    }
+
+    @Override
+    public List<Job> searchJobs(String title, String location, String skill) {
+        return repository.searchJobs(title, location, skill);
+    }
+
+    @Override
+    public List<JobRecommendationResponse> getRecommendedJobs(Long userId) {
+        return recommendationService.getRecommendedJobs(userId);
     }
 }

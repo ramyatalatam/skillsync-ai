@@ -1,5 +1,6 @@
 package com.skillsync.controller;
 
+import com.skillsync.dto.JobRecommendationResponse;
 import com.skillsync.entity.Job;
 import com.skillsync.service.JobService;
 import org.springframework.web.bind.annotation.*;
@@ -72,5 +73,21 @@ public class JobController {
         service.delete(id);
 
         return "Job deleted successfully.";
+    }
+
+    // Recommend Jobs by student skill match
+    @GetMapping("/recommendations")
+    public List<JobRecommendationResponse> getRecommendations(@RequestParam Long userId) {
+        return service.getRecommendedJobs(userId);
+    }
+
+    // Combined search: all params optional, active jobs only
+    @GetMapping("/search")
+    public List<Job> searchJobs(
+            @RequestParam(required = false) String title,
+            @RequestParam(required = false) String location,
+            @RequestParam(required = false) String skill) {
+
+        return service.searchJobs(title, location, skill);
     }
 }
